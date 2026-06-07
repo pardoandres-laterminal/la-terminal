@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Terminal Ruin Bar – Córdoba</title>
+<meta name="description" content="La Terminal Ruin Bar, Córdoba. Av. Vélez Sarsfield 1079. Todos los días 19:00 – 3:00. Tragos de autor, vinos, cervezas artesanales y comida."/>
+<meta property="og:title" content="La Terminal Ruin Bar – Córdoba"/>
+<meta property="og:description" content="Ruin bar con alma. Tragos de autor, colectivos intervenidos y la mejor noche de Córdoba."/>
+<meta property="og:image" content="fondo.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Raleway:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:     #f0e8d5;
+  --bg2:    #e8dcc5;
+  --bg3:    #ede3ce;
+  --ink:    #1a1208;
+  --ink2:   #2e2318;
+  --rust:   #b5432a;
+  --green:  #3d5a27;
+  --ochre:  #c08010;
+  --muted:  rgba(26,18,8,.42);
+  --border: rgba(26,18,8,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Raleway',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:300;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 52px;
+  transition:background .4s;
+}
+nav.scrolled{background:rgba(240,232,213,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{height:44px;width:auto}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  color:rgba(26,18,8,.55);text-decoration:none;
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  position:relative;overflow:hidden;padding:80px 24px;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.2s ease-in-out;
+}
+.hero-slide.active{opacity:1}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(10,8,4,.55) 0%,rgba(10,8,4,.4) 50%,rgba(10,8,4,.65) 100%);
+}
+.glow-t{display:none}
+.glow-p{display:none}
+
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+
+/* ── LOGO HERO grande ── */
+.hero-logo-svg{
+  width:min(540px,88vw);
+  margin-bottom:32px;
+  filter:invert(1) brightness(1.1);
+}
+
+.hero-sub{
+  font-size:clamp(.65rem,1.6vw,.82rem);letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(240,232,213,.75);margin-bottom:52px;font-weight:400;
+}
+/* ── Acento serif itálico para textos descriptivos (look más boutique) ── */
+.serif-accent{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;letter-spacing:.01em}
+.strip-sub,.ig-sub,.club-left p,.igroup p,.hh-left p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.05rem!important;letter-spacing:.01em}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:13px 36px;font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  text-decoration:none;transition:all .25s;
+}
+.btn-cream{background:var(--ink);color:var(--bg);border:2px solid var(--ink)}
+.btn-cream:hover{background:transparent;color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn-ghost{border:2px solid rgba(26,18,8,.25);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--rust);color:var(--rust);transform:translateY(-2px)}
+.btn{will-change:transform}
+
+/* ── BARRA FIJA RESERVA (mobile) ── */
+.sticky-reserve{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:250;
+  background:var(--ink);color:var(--bg);text-align:center;
+  padding:14px 20px;text-decoration:none;font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  box-shadow:0 -6px 24px rgba(0,0,0,.25);
+}
+.sticky-reserve:hover{background:var(--rust)}
+@media(max-width:768px){.sticky-reserve{display:block}body{padding-bottom:52px}}
+
+/* ── GALERÍA con caption ── */
+.g-item{position:relative;overflow:hidden}
+.g-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.g-item:hover img{transform:scale(1.08)}
+.g-cap{
+  position:absolute;inset:auto 0 0 0;padding:18px 16px;
+  background:linear-gradient(to top,rgba(10,8,4,.75),transparent);
+  color:rgba(240,232,213,.92);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;
+  opacity:0;transform:translateY(8px);transition:all .35s ease;
+}
+.g-item:hover .g-cap{opacity:1;transform:translateY(0)}
+
+/* ── REVEAL AL SCROLLEAR (efecto "premium") ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.carta-card.reveal:nth-child(2){transition-delay:.12s}
+.carta-card.reveal:nth-child(3){transition-delay:.24s}
+.g-item.reveal:nth-child(2){transition-delay:.08s}
+.g-item.reveal:nth-child(3){transition-delay:.16s}
+.g-item.reveal:nth-child(4){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+.scroll-cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:bob 2.5s ease-in-out infinite;
+}
+.scroll-cue span{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue::after{content:'';width:1px;height:44px;background:linear-gradient(var(--rust),transparent)}
+@keyframes bob{0%,100%{opacity:.5;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(7px)}}
+
+/* ── SECCIÓN BASE ── */
+.section-wrap{padding:72px 52px;max-width:1200px;margin:0 auto}
+.eyebrow{
+  display:block;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--rust);margin-bottom:14px;font-weight:600;
+}
+h2{
+  font-family:'Caveat',cursive;font-size:clamp(2.4rem,7vw,4.5rem);
+  font-weight:700;color:var(--ink);margin-bottom:40px;line-height:1.02;
+}
+.rule{width:44px;height:2px;background:var(--rust);border-radius:2px;margin:-28px 0 44px}
+
+/* ── STRIP NOCHES DE AUTOR ── */
+.author-strip{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:60px 52px;text-align:center;
+}
+.strip-eyebrow{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rust);display:block;margin-bottom:16px;font-weight:600}
+.strip-title{
+  font-family:'Caveat',cursive;font-size:clamp(1.8rem,5vw,3.2rem);
+  color:var(--ink);margin-bottom:16px;line-height:1.1;
+}
+.strip-title em{font-style:italic;color:var(--rust)}
+.strip-sub{font-size:.88rem;color:var(--muted);line-height:1.85;max-width:520px;margin:0 auto}
+
+/* Logo animado */
+@keyframes logo-manejo{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  20%{transform:translateY(-4px) rotate(.4deg)}
+  40%{transform:translateY(-2px) rotate(-.2deg)}
+  60%{transform:translateY(-5px) rotate(.3deg)}
+  80%{transform:translateY(-1px) rotate(-.3deg)}
+}
+.hero-logo-svg{animation:logo-manejo 2.8s ease-in-out infinite}
+
+/* ── MENU ── */
+#menu{background:var(--bg)}
+.carta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.carta-card{
+  display:flex;flex-direction:column;
+  border:1px solid var(--border);padding:24px 22px;
+  text-decoration:none;color:var(--ink);
+  background:var(--bg2);
+  transition:border-color .25s,background .25s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.carta-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(181,67,42,.04) 0%,transparent 60%);
+  opacity:0;transition:opacity .25s;
+}
+.carta-card:hover{border-color:var(--rust);background:var(--bg3);transform:translateY(-3px)}
+.carta-card:hover::before{opacity:1}
+.carta-icon{font-size:1.8rem;margin-bottom:12px;line-height:1}
+.carta-title{
+  font-family:'Caveat',cursive;font-size:1.9rem;font-weight:700;
+  color:var(--ink);margin-bottom:8px;line-height:1.05;
+}
+.carta-sub{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:24px;flex:1}
+.carta-cta{
+  font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  color:var(--rust);display:flex;align-items:center;gap:8px;
+}
+.carta-cta::after{content:'→';transition:transform .2s}
+.carta-card:hover .carta-cta::after{transform:translateX(4px)}
+
+/* ── HAPPY HOUR ── */
+#happyhour{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hh-glow{display:none}
+.hh-inner{max-width:900px;margin:0 auto;padding:52px 52px;display:flex;align-items:center;gap:64px;flex-wrap:wrap;position:relative;z-index:1}
+.hh-left{flex:1;min-width:240px}
+.hh-badge{
+  display:inline-block;background:var(--rust);color:var(--bg);
+  font-family:'Caveat',cursive;font-size:3.5rem;font-weight:700;
+  padding:8px 28px;transform:rotate(-2deg);margin-bottom:20px;line-height:1;
+}
+.hh-left p{font-size:.88rem;color:var(--muted);line-height:1.85}
+.hh-right{flex:1;min-width:200px}
+.hh-time{font-family:'Caveat',cursive;font-size:3.2rem;color:var(--rust);line-height:1;margin-bottom:6px}
+.hh-days{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ── INSTAGRAM CTA ── */
+#instagram-cta{
+  position:relative;overflow:hidden;
+  min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.ig-bg{
+  position:absolute;inset:0;
+  background-image:url('fondoweb.jpeg'),linear-gradient(135deg,#1a1208 0%,#2a1e10 100%);
+  background-size:cover;background-position:center;
+  filter:brightness(.35) saturate(1.1);
+}
+.ig-overlay{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%,rgba(181,67,42,.25) 0%,transparent 70%),
+    linear-gradient(to bottom,rgba(10,8,4,.2) 0%,rgba(10,8,4,.5) 100%);
+}
+.ig-inner{position:relative;z-index:2;padding:52px 24px}
+.ig-label{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:#f2e8d5;opacity:.7;display:block;margin-bottom:18px;font-weight:600}
+.ig-inner h2{font-size:clamp(2rem,6vw,3.6rem);margin-bottom:10px;color:#f2e8d5}
+.ig-sub{font-size:.9rem;color:rgba(242,232,213,.6);max-width:460px;margin:0 auto 40px;line-height:1.8}
+.ig-btn{
+  display:inline-flex;align-items:center;gap:11px;
+  border:1px solid rgba(242,232,213,.35);
+  backdrop-filter:blur(8px);background:rgba(242,232,213,.08);
+  color:#f2e8d5;text-decoration:none;
+  padding:15px 40px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  transition:all .25s;
+}
+.ig-btn:hover{border-color:#f2e8d5;background:rgba(242,232,213,.15)}
+
+/* ── UBICACIÓN ── */
+#ubicacion{background:var(--bg3)}
+.uwrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.igroup{margin-bottom:34px}
+.igroup h4{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--rust);margin-bottom:12px}
+.igroup p,.igroup a{font-size:.88rem;line-height:1.9;color:var(--muted);text-decoration:none}
+.igroup a:hover{color:var(--ink)}
+.hrow{
+  display:flex;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid var(--border);
+  font-size:.86rem;color:var(--muted);
+}
+.hrow span:last-child{color:var(--ink)}
+.hrow.today span{color:var(--rust);font-weight:600}
+.mapf{height:380px;overflow:hidden;border:1px solid var(--border);filter:sepia(.15) saturate(.9)}
+.mapf iframe{width:100%;height:100%;border:none}
+.ibtn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;border:1px solid rgba(26,18,8,.2);
+  color:var(--ink);padding:12px 26px;font-size:.76rem;
+  letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  text-decoration:none;margin-top:14px;transition:all .2s;
+}
+.ibtn:hover{background:var(--rust);border-color:var(--rust);color:var(--bg)}
+
+/* ── CLUB ── */
+#club{background:var(--ink);color:var(--bg);padding:56px 52px}
+.club-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.club-left h2{font-family:'Caveat',cursive;font-size:clamp(2.4rem,6vw,4rem);color:var(--bg);margin-bottom:16px;line-height:1}
+.club-left p{font-size:.88rem;color:rgba(240,232,213,.55);line-height:1.85;margin-bottom:32px}
+.club-benefit{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.club-benefit-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.club-benefit-text strong{display:block;font-size:.82rem;letter-spacing:.08em;color:var(--bg);font-weight:600;margin-bottom:3px}
+.club-benefit-text span{font-size:.78rem;color:rgba(240,232,213,.45);line-height:1.5}
+.club-form{background:rgba(240,232,213,.04);border:1px solid rgba(240,232,213,.1);padding:36px}
+.club-form h3{font-family:'Caveat',cursive;font-size:1.8rem;color:var(--bg);margin-bottom:24px}
+.frow{margin-bottom:18px}
+.frow label{display:block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,232,213,.4);font-weight:600;margin-bottom:7px}
+.frow input{
+  width:100%;background:rgba(240,232,213,.06);border:1px solid rgba(240,232,213,.12);
+  color:var(--bg);padding:12px 16px;font-size:.88rem;font-family:'Raleway',sans-serif;
+  outline:none;transition:border-color .2s;
+}
+.frow input:focus{border-color:rgba(240,232,213,.35)}
+.frow input::placeholder{color:rgba(240,232,213,.2)}
+.club-submit{
+  width:100%;background:var(--rust);border:none;color:var(--bg);
+  padding:14px;font-family:'Raleway',sans-serif;font-size:.72rem;
+  letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+  cursor:pointer;transition:background .2s;margin-top:6px;
+}
+.club-submit:hover{background:#9e3a23}
+.club-note{font-size:.66rem;color:rgba(240,232,213,.25);text-align:center;margin-top:12px;line-height:1.5}
+
+/* ── Pestañas Club (Registro / Login / Cuenta) ── */
+.club-tabs{display:flex;gap:8px;margin-bottom:24px}
+.club-tab{
+  flex:1;background:transparent;border:1px solid rgba(240,232,213,.18);color:rgba(240,232,213,.5);
+  padding:11px;font-family:'Raleway',sans-serif;font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.club-tab.on{background:rgba(240,232,213,.1);border-color:rgba(240,232,213,.4);color:var(--bg)}
+.club-tab-panel{display:none}
+.club-tab-panel.on{display:block}
+.club-msg{font-size:.7rem;text-align:center;margin-top:12px;line-height:1.5;min-height:1.2em}
+.club-msg.ok{color:#9fd498}
+.club-msg.err{color:#e08a72}
+.club-account{text-align:center}
+.club-points-badge{
+  font-family:'Caveat',cursive;font-size:3.2rem;color:var(--bg);line-height:1;
+  margin:6px 0 4px;
+}
+.club-points-badge span{color:var(--rust)}
+.club-progress-bar{
+  width:100%;height:6px;border-radius:6px;background:rgba(240,232,213,.12);
+  overflow:hidden;margin:18px 0 10px;
+}
+.club-progress-fill{height:100%;background:var(--rust);border-radius:6px;transition:width .6s ease;width:0%}
+.club-logout{
+  background:transparent;border:1px solid rgba(240,232,213,.25);color:rgba(240,232,213,.6);
+  padding:10px 22px;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;cursor:pointer;margin-top:22px;transition:all .2s;
+}
+.club-logout:hover{border-color:var(--bg);color:var(--bg)}
+@media(max-width:768px){
+  #club{padding:60px 20px}
+  .club-inner{grid-template-columns:1fr;gap:40px}
+}
+
+/* Whatsapp flotante */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:400;
+  width:54px;height:54px;border-radius:50%;
+  background:#25d366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.35);
+  text-decoration:none;transition:transform .2s,box-shadow .2s;
+}
+.wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(26,18,8,.3);
+  padding:52px;text-align:center;
+}
+.f-logo{width:200px;margin:0 auto 18px;filter:invert(1);opacity:.75}
+footer p{font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,232,213,.25)}
+footer a{color:rgba(240,232,213,.35);text-decoration:none}
+footer a:hover{color:var(--bg)}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:12px 16px}
+  .nav-links{gap:14px}
+  .nav-links a{font-size:.6rem;letter-spacing:.14em}
+  .nav-logo img{height:32px}
+  #hero{min-height:80vh;padding:70px 16px 40px}
+  .hero-logo-svg{width:min(300px,82vw);margin-bottom:20px}
+  .hero-sub{margin-bottom:28px}
+  .hero-btns{gap:10px}
+  .btn{padding:11px 22px;font-size:.65rem}
+  .section-wrap{padding:44px 18px}
+  h2{margin-bottom:28px}
+  .rule{margin:-18px 0 32px}
+  .author-strip{padding:36px 18px}
+  .strip-title{font-size:1.5rem}
+  .carta-grid{grid-template-columns:1fr;gap:12px}
+  .hh-inner{padding:40px 18px;gap:24px;flex-direction:column}
+  .hh-badge{font-size:2.4rem;padding:6px 18px}
+  .hh-time{font-size:2.2rem}
+  #club{padding:44px 18px}
+  .club-inner{grid-template-columns:1fr;gap:28px}
+  .club-form{padding:24px 18px}
+  .ig-inner{padding:52px 18px}
+  .uwrap{grid-template-columns:1fr}
+  .mapf{height:260px}
+  footer{padding:32px 18px}
+  .f-logo{width:140px}
+  .wa-float{bottom:70px;right:14px;width:46px;height:46px}
+  div[style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important;height:240px!important}
+}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">
+    <img src="logo.png" alt="La Terminal Ruin Bar"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Carta</a></li>
+    <li><a href="#happyhour">Happy Hour</a></li>
+    <li><a href="#club">Club</a></li>
+    <li><a href="#ubicacion">Dónde</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" style="padding:0;max-width:100%">
+  <div class="hero-bg">
+    <div class="hero-slide active" style="background-image:url('fondoweb3.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('fondoweb2.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('fondoweb.jpeg')"></div>
+    <div class="hero-slide" style="background-image:url('fondoweb4.jpeg')"></div>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-inner">
+    <img src="logo.png" class="hero-logo-svg" alt="La Terminal Ruin Bar"/>
+    <p class="hero-sub">Ruin Bar · Córdoba</p>
+    <div class="hero-btns">
+      <a href="https://laterminalruinbar.meitre.com/" target="_blank" class="btn btn-cream">Reservar mesa</a>
+      <a href="#menu" class="btn btn-ghost">Ver carta</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Bajá</span></div>
+</section>
+
+<!-- ═══ NOCHES DE AUTOR ═══ -->
+<div class="author-strip">
+  <span class="strip-eyebrow">nuestra identidad</span>
+  <div class="strip-title"><em>Noches de autor</em> · Tragos de autor</div>
+  <p class="strip-sub">Cada trago tiene una historia. Cada noche en La Terminal es irrepetible. Un ruin bar donde el arte, la música y la gente hacen el ambiente.</p>
+  <div style="display:flex;justify-content:center;gap:28px;margin-top:28px;flex-wrap:wrap">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--green)">
+      🐾 Pet Friendly
+    </span>
+    <span style="color:var(--border)">·</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)">
+      🎤 Karaoke +23
+    </span>
+    <span style="color:var(--border)">·</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)">
+      🕖 Abre todos los días 19:00
+    </span>
+  </div>
+</div>
+
+
+<!-- ═══ MENU ═══ -->
+<div id="menu">
+  <div class="section-wrap">
+    <span class="eyebrow">— la carta —</span>
+    <h2>Qué tomamos &amp; comemos</h2>
+    <div class="rule"></div>
+
+    <div class="carta-grid">
+
+      <a class="carta-card" href="carta-bebidas.pdf" target="_blank">
+        <div class="carta-icon">🍹</div>
+        <div class="carta-title">Carta de Bebidas</div>
+        <div class="carta-sub">Cócteles, tragos de autor, cervezas artesanales, vinos y jugos detox.</div>
+        <div class="carta-cta">Ver carta</div>
+      </a>
+
+      <a class="carta-card" href="carta-comida.pdf" target="_blank">
+        <div class="carta-icon">🍔</div>
+        <div class="carta-title">Carta de Comida</div>
+        <div class="carta-sub">Sandwiches desmechados, rellenos especiales y opciones para picar.</div>
+        <div class="carta-cta">Ver carta</div>
+      </a>
+
+      <div class="carta-card" style="cursor:pointer" onclick="window.open('promos.pdf','_blank')">
+        <div class="carta-icon">🎉</div>
+        <div class="carta-title">Cumpleaños &amp; Recibidas</div>
+        <div class="carta-sub">Promos especiales para festejar con amigos. Tocá la card para ver las promos, o reservá tu mesa directo.</div>
+        <div class="carta-cta">Ver promos</div>
+        <div style="margin-top:14px">
+          <a href="https://laterminalruinbar.meitre.com/" target="_blank" onclick="event.stopPropagation()"
+             style="display:inline-flex;align-items:center;gap:8px;background:var(--rust);color:var(--bg);
+                    padding:11px 20px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+                    font-weight:700;text-decoration:none;transition:background .2s;width:fit-content"
+             onmouseover="this.style.background='#9e3a23'" onmouseout="this.style.background='var(--rust)'">
+            📅 Reservar mesa
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HAPPY HOUR ═══ -->
+<div id="happyhour">
+  <div class="hh-glow"></div>
+  <div class="hh-inner">
+    <div class="hh-left">
+      <div class="hh-badge">Happy<br/>Hour</div>
+      <p style="margin-bottom:20px">De lunes a domingo de 18:30 a 22:00hs.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:.88rem;color:var(--ink);font-weight:400">🍺 Dos pintas <strong>al precio de una</strong></div>
+        <div style="font-size:.88rem;color:var(--ink)">🍸 Dos Gin Tonic — <strong style="font-family:'Caveat',cursive;font-size:1.1rem">$5.500</strong></div>
+        <div style="font-size:.88rem;color:var(--ink)">🥃 Dos Fernet &amp; Cola — <strong style="font-family:'Caveat',cursive;font-size:1.1rem">$10.000</strong></div>
+      </div>
+    </div>
+    <div class="hh-right">
+      <div class="hh-time">18:30<br/>→ 22:00</div>
+      <div class="hh-days">Todos los días</div>
+    </div>
+    <div style="flex:1;min-width:200px;border-left:1px solid rgba(26,18,8,.1);padding-left:40px">
+      <div style="font-family:'Caveat',cursive;font-size:2.2rem;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1">🎤 Karaoke<br/>+23</div>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:16px">¿Querés cantar? Reservá tu lugar para la noche de karaoke.</p>
+      <a href="https://wa.link/czscfn" target="_blank" class="ibtn" style="margin-top:0">Reservar karaoke</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CLUB LA TERMI ═══ -->
+<div id="club">
+  <div class="club-inner">
+    <div class="club-left">
+      <span class="strip-eyebrow" style="color:var(--rust)">— programa de fidelidad —</span>
+      <h2>Club<br/>La Termi</h2>
+      <p>Registrate y acumulá puntos cada vez que venís. Además te mandamos un regalo especial el día de tu cumpleaños.</p>
+      <div class="club-benefit">
+        <div class="club-benefit-icon">⭐</div>
+        <div class="club-benefit-text">
+          <strong>Puntos por visita</strong>
+          <span>Cada vez que venís sumás puntos canjeables por tragos y descuentos.</span>
+        </div>
+      </div>
+      <div class="club-benefit">
+        <div class="club-benefit-icon">🎂</div>
+        <div class="club-benefit-text">
+          <strong>Regalo de cumpleaños</strong>
+          <span>El mes de tu cumple te sorprendemos con algo especial de parte de La Termi.</span>
+        </div>
+      </div>
+      <div class="club-benefit">
+        <div class="club-benefit-icon">🎉</div>
+        <div class="club-benefit-text">
+          <strong>Promos exclusivas</strong>
+          <span>Accedés a descuentos y noches especiales solo para socios del club.</span>
+        </div>
+      </div>
+    </div>
+    <div class="club-form">
+      <div class="club-tabs">
+        <button class="club-tab on" id="tab-registro" type="button" onclick="clubShowTab('registro')">Sumate gratis</button>
+        <button class="club-tab" id="tab-login" type="button" onclick="clubShowTab('login')">Ya soy socio</button>
+      </div>
+
+      <!-- Registro -->
+      <form id="panel-registro" class="club-tab-panel on" onsubmit="clubRegistrar(event)">
+        <h3>Creá tu cuenta</h3>
+        <div class="frow">
+          <label>Nombre completo</label>
+          <input type="text" id="reg-nombre" placeholder="Tu nombre" required/>
+        </div>
+        <div class="frow">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="tu@email.com" required/>
+        </div>
+        <div class="frow">
+          <label>Contraseña</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" minlength="6" required/>
+        </div>
+        <div class="frow">
+          <label>WhatsApp</label>
+          <input type="tel" id="reg-whatsapp" placeholder="+54 9 351 000-0000"/>
+        </div>
+        <div class="frow">
+          <label>Fecha de cumpleaños</label>
+          <input type="date" id="reg-cumpleanos" required/>
+        </div>
+        <button type="submit" class="club-submit" id="reg-btn">Quiero sumarme al club →</button>
+        <p class="club-msg" id="reg-msg"></p>
+        <p class="club-note">Tus datos están seguros y no los compartimos con nadie.</p>
+      </form>
+
+      <!-- Login -->
+      <form id="panel-login" class="club-tab-panel" onsubmit="clubLogin(event)">
+        <h3>Ingresá a tu cuenta</h3>
+        <div class="frow">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="tu@email.com" required/>
+        </div>
+        <div class="frow">
+          <label>Contraseña</label>
+          <input type="password" id="login-password" placeholder="Tu contraseña" required/>
+        </div>
+        <button type="submit" class="club-submit" id="login-btn">Ingresar →</button>
+        <p class="club-msg" id="login-msg"></p>
+      </form>
+
+      <!-- Cuenta (logueado) -->
+      <div id="panel-cuenta" class="club-tab-panel club-account">
+        <h3>¡Hola, <span id="acc-nombre">socio/a</span>! 👋</h3>
+        <div class="club-points-badge"><span id="acc-puntos">0</span> pts</div>
+        <div class="club-progress-bar"><div class="club-progress-fill" id="acc-bar"></div></div>
+        <p class="club-note" id="acc-progreso">Cargando tus puntos…</p>
+        <button class="club-logout" type="button" onclick="clubLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GALERÍA ═══ -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);height:320px;overflow:hidden">
+  <div class="g-item"><img src="fondoweb.jpeg"  alt="La Terminal"/><span class="g-cap">Las noches en La Termi</span></div>
+  <div class="g-item"><img src="fondoweb2.jpeg" alt="La Terminal"/><span class="g-cap">El bar a pleno</span></div>
+  <div class="g-item"><img src="fondoweb3.jpeg" alt="La Terminal"/><span class="g-cap">Tragos de autor</span></div>
+  <div class="g-item"><img src="fondoweb4.jpeg" alt="La Terminal"/><span class="g-cap">De día también late</span></div>
+</div>
+
+<!-- ═══ INSTAGRAM ═══ -->
+<div id="instagram-cta">
+  <div class="ig-bg"></div>
+  <div class="ig-overlay"></div>
+  <div class="ig-inner">
+    <span class="ig-label">El ambiente en vivo</span>
+    <h2>Seguinos en Instagram</h2>
+    <p class="ig-sub">Cada noche es distinta. Fotos, eventos y toda la vibe del ruin bar en tiempo real.</p>
+    <a class="ig-btn" href="https://instagram.com/_laterminal" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      @_laterminal
+    </a>
+  </div>
+</div>
+
+<!-- ═══ UBICACIÓN ═══ -->
+<div id="ubicacion">
+  <div class="section-wrap">
+    <span class="eyebrow">— encontranos —</span>
+    <h2>Vení a La Terminal</h2>
+    <div class="rule"></div>
+    <div class="uwrap">
+      <div>
+        <div class="igroup">
+          <h4>Dirección</h4>
+          <p>Av. Vélez Sarsfield 1079<br/>X5000 Córdoba, Argentina</p>
+        </div>
+        <div class="igroup">
+          <h4>Horarios</h4>
+          <div class="hrow"><span>Lunes</span><span>19:00 – 3:00</span></div>
+          <div class="hrow"><span>Martes</span><span>19:00 – 3:00</span></div>
+          <div class="hrow"><span>Miércoles</span><span>19:00 – 3:00</span></div>
+          <div class="hrow"><span>Jueves</span><span>19:00 – 3:00</span></div>
+          <div class="hrow"><span>Viernes</span><span>19:00 – 3:00</span></div>
+          <div class="hrow"><span>Sábado</span><span>19:00 – 3:00</span></div>
+          <div class="hrow"><span>Domingo</span><span>19:00 – 3:00</span></div>
+        </div>
+        <div class="igroup">
+          <h4>Reservas</h4>
+          <a class="ibtn" href="https://laterminalruinbar.meitre.com/" target="_blank" style="margin-top:0;margin-bottom:10px;display:inline-flex">
+            🍽️ Reservar mesa online
+          </a><br/>
+          <a class="ibtn" href="https://wa.link/czscfn" target="_blank" style="margin-top:8px;display:inline-flex">
+            🎤 Reservar karaoke +23
+          </a>
+        </div>
+        <div class="igroup">
+          <h4>Delivery</h4>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a class="ibtn" href="https://www.pedidosya.com.ar/restaurantes/cordoba/la-terminal-8c6d7779-6bc6-450f-b77d-c5525c4c551c-menu" target="_blank" style="margin-top:0;display:inline-flex">
+              🛵 PedidosYa
+            </a>
+            <a class="ibtn" href="https://www.rappi.com.ar/restaurantes/244256-la-terminal-ruin-bar" target="_blank" style="margin-top:0;display:inline-flex">
+              🟠 Rappi
+            </a>
+            <a class="ibtn" href="https://www.ubereats.com/ar/search?q=la+terminal+ruin+bar+cordoba" target="_blank" style="margin-top:0;display:inline-flex">
+              🚗 Uber Eats
+            </a>
+            <a class="ibtn" href="https://www.mercadolibre.com.ar/noindex/search-home?search-type=suggestionQuery&as_word=la+terminal+ruin+bar+cordoba" target="_blank" style="margin-top:0;display:inline-flex">
+              🟡 Mercado Libre
+            </a>
+            <p style="font-size:.72rem;color:var(--muted);margin-top:4px;line-height:1.5">Buscanos como <strong>La Terminal Ruin Bar</strong></p>
+          </div>
+        </div>
+        <div class="igroup">
+          <h4>Redes</h4>
+          <a class="ibtn" href="https://instagram.com/_laterminal" target="_blank" style="margin-top:0;display:inline-flex">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @_laterminal
+          </a>
+        </div>
+      </div>
+      <div class="mapf">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.5!2d-64.194!3d-31.426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432a3c80ee800bf%3A0x9c73ec160f72861e!2sAv.%20V%C3%A9lez%20Sarsfield%201079%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="La Terminal Ruin Bar">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <img src="logo.png" class="f-logo" alt="La Terminal Ruin Bar"/>
+  <p>Av. Vélez Sarsfield 1079 · X5000 Córdoba · Todos los días 19:00 – 3:00<br/>
+  <a href="https://instagram.com/_laterminal" target="_blank">@_laterminal</a></p>
+</footer>
+
+<!-- Barra fija de reserva (mobile) -->
+<a class="sticky-reserve" href="https://laterminalruinbar.meitre.com/" target="_blank">📅 Reservar mesa</a>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" href="https://wa.me/5493513886626" title="WhatsApp La Terminal" target="_blank" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Club La Termi: conexión con Supabase (login, registro y puntos) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPA_URL = 'https://sisvhdevvmlvhhoiunxk.supabase.co';
+const SUPA_KEY = 'sb_publishable_wt0cwN-wWZF8USFzEwTrfA_t9w9KiBQ';
+const supa = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+const PUNTOS_PARA_PREMIO = 10;
+
+function clubShowTab(which){
+  ['registro','login','cuenta'].forEach(id=>{
+    document.getElementById('panel-'+id)?.classList.toggle('on', id===which);
+  });
+  ['registro','login'].forEach(id=>{
+    document.getElementById('tab-'+id)?.classList.toggle('on', id===which);
+  });
+}
+
+function clubMsg(elId, text, ok){
+  const el=document.getElementById(elId);
+  el.textContent=text;
+  el.className='club-msg '+(ok?'ok':'err');
+}
+
+async function clubRegistrar(e){
+  e.preventDefault();
+  const nombre=document.getElementById('reg-nombre').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const password=document.getElementById('reg-password').value;
+  const whatsapp=document.getElementById('reg-whatsapp').value.trim();
+  const cumpleanos=document.getElementById('reg-cumpleanos').value;
+  const btn=document.getElementById('reg-btn');
+  btn.disabled=true; btn.textContent='Creando tu cuenta…';
+
+  const {data,error}=await supa.auth.signUp({
+    email,password,
+    options:{data:{nombre,whatsapp,cumpleanos}}
+  });
+
+  if(error){
+    clubMsg('reg-msg', error.message.includes('already') ? 'Ese email ya está registrado. Probá iniciar sesión.' : 'No pudimos crear tu cuenta: '+error.message, false);
+    btn.disabled=false; btn.textContent='Quiero sumarme al club →';
+    return;
+  }
+
+  // Guardamos el perfil con sus puntos iniciales
+  if(data.user){
+    await supa.from('perfiles').upsert({
+      id:data.user.id, nombre, whatsapp, cumpleanos, puntos:0
+    });
+  }
+
+  clubMsg('reg-msg','¡Listo! Te mandamos un mail para confirmar tu cuenta. Una vez confirmada, ya podés ingresar 🎉', true);
+  btn.disabled=false; btn.textContent='Quiero sumarme al club →';
+  e.target.reset();
+}
+
+async function clubLogin(e){
+  e.preventDefault();
+  const email=document.getElementById('login-email').value.trim();
+  const password=document.getElementById('login-password').value;
+  const btn=document.getElementById('login-btn');
+  btn.disabled=true; btn.textContent='Ingresando…';
+
+  const {error}=await supa.auth.signInWithPassword({email,password});
+
+  if(error){
+    clubMsg('login-msg','No pudimos iniciar sesión: revisá tu email y contraseña, o confirmá tu cuenta desde el mail que te mandamos.', false);
+    btn.disabled=false; btn.textContent='Ingresar →';
+    return;
+  }
+  btn.disabled=false; btn.textContent='Ingresar →';
+  e.target.reset();
+}
+
+async function clubLogout(){
+  await supa.auth.signOut();
+  clubShowTab('login');
+}
+
+async function clubCargarCuenta(user){
+  const {data:perfil}=await supa.from('perfiles').select('*').eq('id',user.id).single();
+  const nombre=perfil?.nombre || user.user_metadata?.nombre || user.email;
+  const puntos=perfil?.puntos ?? 0;
+  const faltan=PUNTOS_PARA_PREMIO - (puntos % PUNTOS_PARA_PREMIO || PUNTOS_PARA_PREMIO) + (puntos % PUNTOS_PARA_PREMIO===0 && puntos>0 ? PUNTOS_PARA_PREMIO : 0);
+  const restantes = (PUNTOS_PARA_PREMIO - (puntos % PUNTOS_PARA_PREMIO)) % PUNTOS_PARA_PREMIO || PUNTOS_PARA_PREMIO;
+
+  document.getElementById('acc-nombre').textContent=nombre;
+  document.getElementById('acc-puntos').textContent=puntos;
+  document.getElementById('acc-bar').style.width=((puntos % PUNTOS_PARA_PREMIO)/PUNTOS_PARA_PREMIO*100)+'%';
+
+  if(restantes===PUNTOS_PARA_PREMIO && puntos>0 && puntos % PUNTOS_PARA_PREMIO===0){
+    document.getElementById('acc-progreso').textContent='🎉 ¡Llegaste a tu premio! Pasá por la barra y mostrá tu cuenta para canjearlo.';
+  }else{
+    document.getElementById('acc-progreso').textContent='Te faltan '+restantes+' puntos para tu próximo regalo de La Termi 🍺';
+  }
+  clubShowTab('cuenta');
+}
+
+// Si ya hay sesión activa (o cuando el usuario inicia sesión), mostramos su cuenta
+supa.auth.onAuthStateChange((_event,session)=>{
+  if(session?.user){ clubCargarCuenta(session.user); }
+});
+supa.auth.getSession().then(({data})=>{
+  if(data?.session?.user){ clubCargarCuenta(data.session.user); }
+});
+</script>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// Reveal al scrollear (fade-in-up tipo webs premium)
+document.querySelectorAll('.section-wrap, .author-strip, .carta-card, .g-item, #instagram-cta, #ubicacion, #club').forEach(el=>el.classList.add('reveal'));
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function tab(btn,id){
+  document.querySelectorAll('.t').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tp-'+id).classList.add('on');
+}
+
+const days=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const hoy=days[new Date().getDay()];
+document.querySelectorAll('.hrow').forEach(r=>{
+  if(r.querySelector('span')?.textContent===hoy)r.classList.add('today');
+});
+
+// Slideshow hero
+const slides=document.querySelectorAll('.hero-slide');
+let cur=0;
+setInterval(()=>{
+  slides[cur].classList.remove('active');
+  cur=(cur+1)%slides.length;
+  slides[cur].classList.add('active');
+},4500);
+</script>
+</body>
+</html>
