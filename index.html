@@ -43,6 +43,20 @@ nav.scrolled{background:rgba(240,232,213,.95);backdrop-filter:blur(16px);border-
   transition:color .2s;
 }
 .nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--rust)}
+.nav-links a.active::after{content:'';display:block;height:2px;background:var(--rust);margin-top:6px;border-radius:2px}
+
+/* ── ACCESIBILIDAD / NIELSEN ── */
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:12px 20px;z-index:999;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:0 0 6px 0}
+.skip-link:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.back-to-top{position:fixed;right:22px;bottom:78px;z-index:240;width:44px;height:44px;border-radius:50%;
+  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:1.1rem;opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,background .2s}
+.back-to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-to-top:hover{background:var(--rust)}
+@media(max-width:768px){.back-to-top{bottom:128px;right:16px;width:40px;height:40px}}
 
 /* ── HERO ── */
 #hero{
@@ -90,6 +104,9 @@ nav.scrolled{background:rgba(240,232,213,.95);backdrop-filter:blur(16px);border-
 .btn-cream:hover{background:transparent;color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .btn-ghost{border:2px solid rgba(26,18,8,.25);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--rust);color:var(--rust);transform:translateY(-2px)}
+/* Sobre el hero (foto oscura) los botones ghost necesitan tono claro para verse bien */
+.hero-btns .btn-ghost{border-color:rgba(240,232,213,.45);color:rgba(240,232,213,.92)}
+.hero-btns .btn-ghost:hover{border-color:var(--bg);color:var(--bg);background:rgba(240,232,213,.08)}
 .btn{will-change:transform}
 
 /* ── BARRA FIJA RESERVA (mobile) ── */
@@ -230,7 +247,7 @@ h2{
 }
 .ig-bg{
   position:absolute;inset:0;
-  background-image:url('fondoweb.jpeg'),linear-gradient(135deg,#1a1208 0%,#2a1e10 100%);
+  background-image:url('fondoweb2.jpeg'),linear-gradient(135deg,#1a1208 0%,#2a1e10 100%);
   background-size:cover;background-position:center;
   filter:brightness(.35) saturate(1.1);
 }
@@ -400,16 +417,22 @@ footer a:hover{color:var(--bg)}
 </head>
 <body>
 
+<a class="skip-link" href="#hero">Saltar al contenido</a>
+
 <!-- NAV -->
 <nav id="nav">
   <a class="nav-logo" href="#hero">
     <img src="logo.png" alt="La Terminal Ruin Bar"/>
   </a>
-  <ul class="nav-links">
-    <li><a href="#menu">Carta</a></li>
-    <li><a href="#happyhour">Happy Hour</a></li>
-    <li><a href="#club">Club</a></li>
-    <li><a href="#ubicacion">Dónde</a></li>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#happyhour" data-nav="happyhour">Happy Hour</a></li>
+    <li><a href="#club" data-nav="club">Club</a></li>
+    <li><a href="#ubicacion" data-nav="ubicacion">Dónde</a></li>
+    <li>
+      <a href="https://instagram.com/_laterminal" target="_blank" aria-label="Instagram de La Terminal" style="display:inline-flex;align-items:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </li>
   </ul>
 </nav>
 
@@ -418,7 +441,6 @@ footer a:hover{color:var(--bg)}
   <div class="hero-bg">
     <div class="hero-slide active" style="background-image:url('fondoweb3.jpeg')"></div>
     <div class="hero-slide" style="background-image:url('fondoweb2.jpeg')"></div>
-    <div class="hero-slide" style="background-image:url('fondoweb.jpeg')"></div>
     <div class="hero-slide" style="background-image:url('fondoweb4.jpeg')"></div>
     <div class="hero-overlay"></div>
   </div>
@@ -427,102 +449,15 @@ footer a:hover{color:var(--bg)}
     <img src="logo.png" class="hero-logo-svg" alt="La Terminal Ruin Bar"/>
     <p class="hero-sub">Ruin Bar · Córdoba</p>
     <div class="hero-btns">
-      <a href="https://laterminalruinbar.meitre.com/" target="_blank" class="btn btn-cream">Reservar mesa</a>
-      <a href="#menu" class="btn btn-ghost">Ver carta</a>
+      <a href="carta-bebidas.pdf" target="_blank" class="btn btn-ghost">🍹 Carta de Bebidas</a>
+      <a href="carta-comida.pdf" target="_blank" class="btn btn-ghost">🍔 Carta de Comida</a>
+      <a href="promos.pdf" target="_blank" class="btn btn-ghost">🎉 Promos Cumple &amp; Recibidas</a>
+      <a href="#club" class="btn btn-ghost">🎟️ Sumate al Club</a>
     </div>
   </div>
 
   <div class="scroll-cue"><span>Bajá</span></div>
 </section>
-
-<!-- ═══ NOCHES DE AUTOR ═══ -->
-<div class="author-strip">
-  <span class="strip-eyebrow">nuestra identidad</span>
-  <div class="strip-title"><em>Noches de autor</em> · Tragos de autor</div>
-  <p class="strip-sub">Cada trago tiene una historia. Cada noche en La Terminal es irrepetible. Un ruin bar donde el arte, la música y la gente hacen el ambiente.</p>
-  <div style="display:flex;justify-content:center;gap:28px;margin-top:28px;flex-wrap:wrap">
-    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--green)">
-      🐾 Pet Friendly
-    </span>
-    <span style="color:var(--border)">·</span>
-    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)">
-      🎤 Karaoke +23
-    </span>
-    <span style="color:var(--border)">·</span>
-    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)">
-      🕖 Abre todos los días 19:00
-    </span>
-  </div>
-</div>
-
-
-<!-- ═══ MENU ═══ -->
-<div id="menu">
-  <div class="section-wrap">
-    <span class="eyebrow">— la carta —</span>
-    <h2>Qué tomamos &amp; comemos</h2>
-    <div class="rule"></div>
-
-    <div class="carta-grid">
-
-      <a class="carta-card" href="carta-bebidas.pdf" target="_blank">
-        <div class="carta-icon">🍹</div>
-        <div class="carta-title">Carta de Bebidas</div>
-        <div class="carta-sub">Cócteles, tragos de autor, cervezas artesanales, vinos y jugos detox.</div>
-        <div class="carta-cta">Ver carta</div>
-      </a>
-
-      <a class="carta-card" href="carta-comida.pdf" target="_blank">
-        <div class="carta-icon">🍔</div>
-        <div class="carta-title">Carta de Comida</div>
-        <div class="carta-sub">Sandwiches desmechados, rellenos especiales y opciones para picar.</div>
-        <div class="carta-cta">Ver carta</div>
-      </a>
-
-      <div class="carta-card" style="cursor:pointer" onclick="window.open('promos.pdf','_blank')">
-        <div class="carta-icon">🎉</div>
-        <div class="carta-title">Cumpleaños &amp; Recibidas</div>
-        <div class="carta-sub">Promos especiales para festejar con amigos. Tocá la card para ver las promos, o reservá tu mesa directo.</div>
-        <div class="carta-cta">Ver promos</div>
-        <div style="margin-top:14px">
-          <a href="https://laterminalruinbar.meitre.com/" target="_blank" onclick="event.stopPropagation()"
-             style="display:inline-flex;align-items:center;gap:8px;background:var(--rust);color:var(--bg);
-                    padding:11px 20px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
-                    font-weight:700;text-decoration:none;transition:background .2s;width:fit-content"
-             onmouseover="this.style.background='#9e3a23'" onmouseout="this.style.background='var(--rust)'">
-            📅 Reservar mesa
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- ═══ HAPPY HOUR ═══ -->
-<div id="happyhour">
-  <div class="hh-glow"></div>
-  <div class="hh-inner">
-    <div class="hh-left">
-      <div class="hh-badge">Happy<br/>Hour</div>
-      <p style="margin-bottom:20px">De lunes a domingo de 18:30 a 22:00hs.</p>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="font-size:.88rem;color:var(--ink);font-weight:400">🍺 Dos pintas <strong>al precio de una</strong></div>
-        <div style="font-size:.88rem;color:var(--ink)">🍸 Dos Gin Tonic — <strong style="font-family:'Caveat',cursive;font-size:1.1rem">$5.500</strong></div>
-        <div style="font-size:.88rem;color:var(--ink)">🥃 Dos Fernet &amp; Cola — <strong style="font-family:'Caveat',cursive;font-size:1.1rem">$10.000</strong></div>
-      </div>
-    </div>
-    <div class="hh-right">
-      <div class="hh-time">18:30<br/>→ 22:00</div>
-      <div class="hh-days">Todos los días</div>
-    </div>
-    <div style="flex:1;min-width:200px;border-left:1px solid rgba(26,18,8,.1);padding-left:40px">
-      <div style="font-family:'Caveat',cursive;font-size:2.2rem;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1">🎤 Karaoke<br/>+23</div>
-      <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:16px">¿Querés cantar? Reservá tu lugar para la noche de karaoke.</p>
-      <a href="https://wa.link/czscfn" target="_blank" class="ibtn" style="margin-top:0">Reservar karaoke</a>
-    </div>
-  </div>
-</div>
 
 <!-- ═══ CLUB LA TERMI ═══ -->
 <div id="club">
@@ -583,7 +518,7 @@ footer a:hover{color:var(--bg)}
           <input type="date" id="reg-cumpleanos" required/>
         </div>
         <button type="submit" class="club-submit" id="reg-btn">Quiero sumarme al club →</button>
-        <p class="club-msg" id="reg-msg"></p>
+        <p class="club-msg" id="reg-msg" aria-live="polite"</p>
         <p class="club-note">Tus datos están seguros y no los compartimos con nadie.</p>
       </form>
 
@@ -599,7 +534,7 @@ footer a:hover{color:var(--bg)}
           <input type="password" id="login-password" placeholder="Tu contraseña" required/>
         </div>
         <button type="submit" class="club-submit" id="login-btn">Ingresar →</button>
-        <p class="club-msg" id="login-msg"></p>
+        <p class="club-msg" id="login-msg" aria-live="polite"</p>
       </form>
 
       <!-- Cuenta (logueado) -->
@@ -614,9 +549,55 @@ footer a:hover{color:var(--bg)}
   </div>
 </div>
 
+<!-- ═══ NOCHES DE AUTOR ═══ -->
+<div class="author-strip">
+  <span class="strip-eyebrow">nuestra identidad</span>
+  <div class="strip-title"><em>De galpón a leyenda</em> · La Terminal Ruin Bar</div>
+  <p class="strip-sub">Esto era un galpón abandonado, de esos que ya nadie mira dos veces. Hace décadas, de acá salían colectivos rumbo a Buenos Aires, La Rioja y el resto del país — y de esa vieja terminal tomamos el nombre. Cuando llegó la pandemia, todo se frenó de golpe. Hubo meses largos para pensar, para mirar lo que habíamos construido hasta entonces y preguntarnos si valía la pena seguir igual. La respuesta fue no: había que empezar de nuevo, pero distinto.</p>
+  <p class="strip-sub">Así que en vez de comprar todo nuevo, salimos a buscar lo que otros habían dejado de lado. Conseguimos colectivos viejos —como los que alguna vez salieron de esta misma terminal— y los transformamos en tres espacios bien diferentes: uno se volvió una barra de autor, otro un wine bar para tomarse el trago con calma, y el tercero una cocina 100% vegana. De a poco se fue sumando todo lo demás: paracaídas y juguetes que nos regalaron y que hoy cuelgan del techo, los asientos de los colectivos se convirtieron en sillas, los vidrios se transformaron en barras, y así fuimos sumando muebles, luces y objetos rescatados a los que les dimos una segunda vida. Nos las ingeniamos para darle un toque lindo a cada rincón sin gastar de más — cada detalle de La Terminal tiene una historia atrás, y muchas veces esa historia empezó en la basura de alguien más.</p>
+  <p class="strip-sub">Lo pensamos para los estudiantes de esta ciudad: un lugar bueno, lindo y barato, sin resignar calidad. Hoy nos gusta decir que somos el primer ruin bar de Latinoamérica con colectivos adentro: las tres B que nunca nos vamos a olvidar son <strong>bueno, bonito y barato</strong> — sustentable, con precios accesibles y un ambiente que se armó, literalmente, con las manos.</p>  <div style="display:flex;justify-content:center;gap:28px;margin-top:28px;flex-wrap:wrap">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--green)">
+      🐾 Pet Friendly
+    </span>
+    <span style="color:var(--border)">·</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)">
+      🎤 Karaoke +23
+    </span>
+    <span style="color:var(--border)">·</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)">
+      🕖 Abre todos los días 19:00
+    </span>
+  </div>
+</div>
+
+
+<!-- ═══ HAPPY HOUR ═══ -->
+<div id="happyhour">
+  <div class="hh-glow"></div>
+  <div class="hh-inner">
+    <div class="hh-left">
+      <div class="hh-badge">Happy<br/>Hour</div>
+      <p style="margin-bottom:20px">De lunes a domingo de 18:30 a 22:00hs.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:.88rem;color:var(--ink);font-weight:400">🍺 Dos pintas <strong>al precio de una</strong></div>
+        <div style="font-size:.88rem;color:var(--ink)">🍸 Dos Gin Tonic — <strong style="font-family:'Caveat',cursive;font-size:1.1rem">$5.500</strong></div>
+        <div style="font-size:.88rem;color:var(--ink)">🥃 Dos Fernet &amp; Cola — <strong style="font-family:'Caveat',cursive;font-size:1.1rem">$10.000</strong></div>
+      </div>
+    </div>
+    <div class="hh-right">
+      <div class="hh-time">18:30<br/>→ 22:00</div>
+      <div class="hh-days">Todos los días</div>
+    </div>
+    <div style="flex:1;min-width:200px;border-left:1px solid rgba(26,18,8,.1);padding-left:40px">
+      <div style="font-family:'Caveat',cursive;font-size:2.2rem;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1">🎤 Karaoke<br/>+23</div>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:16px">¿Querés cantar? Reservá tu lugar para la noche de karaoke.</p>
+      <a href="https://wa.link/czscfn" target="_blank" class="ibtn" style="margin-top:0">Reservar karaoke</a>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ GALERÍA ═══ -->
 <div style="display:grid;grid-template-columns:repeat(4,1fr);height:320px;overflow:hidden">
-  <div class="g-item"><img src="fondoweb.jpeg"  alt="La Terminal"/><span class="g-cap">Las noches en La Termi</span></div>
   <div class="g-item"><img src="fondoweb2.jpeg" alt="La Terminal"/><span class="g-cap">El bar a pleno</span></div>
   <div class="g-item"><img src="fondoweb3.jpeg" alt="La Terminal"/><span class="g-cap">Tragos de autor</span></div>
   <div class="g-item"><img src="fondoweb4.jpeg" alt="La Terminal"/><span class="g-cap">De día también late</span></div>
@@ -661,10 +642,7 @@ footer a:hover{color:var(--bg)}
         </div>
         <div class="igroup">
           <h4>Reservas</h4>
-          <a class="ibtn" href="https://laterminalruinbar.meitre.com/" target="_blank" style="margin-top:0;margin-bottom:10px;display:inline-flex">
-            🍽️ Reservar mesa online
-          </a><br/>
-          <a class="ibtn" href="https://wa.link/czscfn" target="_blank" style="margin-top:8px;display:inline-flex">
+          <a class="ibtn" href="https://wa.link/czscfn" target="_blank" style="margin-top:0;display:inline-flex">
             🎤 Reservar karaoke +23
           </a>
         </div>
@@ -709,10 +687,14 @@ footer a:hover{color:var(--bg)}
   <img src="logo.png" class="f-logo" alt="La Terminal Ruin Bar"/>
   <p>Av. Vélez Sarsfield 1079 · X5000 Córdoba · Todos los días 19:00 – 3:00<br/>
   <a href="https://instagram.com/_laterminal" target="_blank">@_laterminal</a></p>
+  <p style="margin-top:10px">Contacto · Víctor Ledesma <a href="https://instagram.com/victorledesmaaa" target="_blank">@victorledesmaaa</a> · Andrés Pardo <a href="https://instagram.com/pardoandres09" target="_blank">@pardoandres09</a></p>
 </footer>
 
 <!-- Barra fija de reserva (mobile) -->
 <a class="sticky-reserve" href="https://laterminalruinbar.meitre.com/" target="_blank">📅 Reservar mesa</a>
+
+<!-- Volver arriba -->
+<a class="back-to-top" id="back-to-top" href="#hero" aria-label="Volver al inicio">↑</a>
 
 <!-- WhatsApp flotante -->
 <a class="wa-float" href="https://wa.me/5493513886626" title="WhatsApp La Terminal" target="_blank" title="WhatsApp">
@@ -829,6 +811,22 @@ supa.auth.getSession().then(({data})=>{
 <script>
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// Estado activo en el menú: el usuario siempre sabe "dónde está" (heurística de Nielsen: visibilidad del estado del sistema)
+const navLinks=document.querySelectorAll('#nav-links a[data-nav]');
+const navSections=[...navLinks].map(a=>document.getElementById(a.dataset.nav)).filter(Boolean);
+const navIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.toggle('active', a.dataset.nav===e.target.id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+navSections.forEach(s=>navIO.observe(s));
+
+// Botón "volver arriba": control y libertad del usuario
+const backToTop=document.getElementById('back-to-top');
+window.addEventListener('scroll',()=>backToTop.classList.toggle('show', scrollY>700));
 
 // Reveal al scrollear (fade-in-up tipo webs premium)
 document.querySelectorAll('.section-wrap, .author-strip, .carta-card, .g-item, #instagram-cta, #ubicacion, #club').forEach(el=>el.classList.add('reveal'));
